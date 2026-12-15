@@ -1,48 +1,71 @@
 SMS Spam Detection Using Machine Learning
 
-Project Overview
+Overview
 
-This project investigates SMS spam detection using machine learning techniques and evaluates the impact of class imbalance handling on classification performance.
+This research project evaluates the impact of class imbalance handling on SMS spam detection using Logistic Regression and Support Vector Machine (SVM).
+
+Research Objective
+
+To investigate how class weighting affects spam detection performance, particularly spam recall and F1-score, while maintaining fair and reproducible model evaluation.
+
+Dataset
+
+- Source: UCI SMS Spam Collection
+- Task: Binary classification (Ham / Spam)
+- Preprocessing: Duplicate removal and TF-IDF feature extraction
 
 Models
 
 - Logistic Regression
-- Support Vector Machine (SVM)
+- Linear Support Vector Machine (SVM)
+- Standard and class-weighted configurations
 
-Methodology
+Experimental Methodology
 
-- Text preprocessing
-- TF-IDF feature extraction
-- Standard and class-weighted models
 - Repeated Stratified 5-Fold Cross-Validation
-- Performance evaluation using multiple classification metrics
+- 5 repetitions
+- 25 evaluation folds
+- Random seed: 42
+- TF-IDF feature extraction within the modeling pipeline to reduce data leakage risk
 
 Evaluation Metrics
 
 - Accuracy
-- Precision
-- Recall
-- F1-Score
-- Macro F1-Score
+- Spam Precision
+- Spam Recall
+- Spam F1-score
+- Macro F1-score
 - Average Precision
 
-Dataset
+Repository Contents
 
-The project uses the UCI SMS Spam Collection dataset.
+- "SMS_Spam_Research_Exploration.ipynb" — Experimental notebook
+- "SMS-Spam-Detection.pdf" — Research paper
+- "requirements.txt" — Python dependencies
 
-Files
+Setup
 
-- "SMS_Spam_Research_Exploration.ipynb" — Research experiments and analysis.
-- "SMS-Spam-Detection.pdf" — Research paper.
+Install the required packages:
 
-Results
+pip install -r requirements.txt
 
-The experiments compare Logistic Regression and SVM under standard and class-weighted settings to study the effect of class imbalance on spam detection performance.
+Run the Project
+
+1. Download or open the notebook in Google Colab.
+2. Obtain the SMS Spam Collection dataset from the UCI repository.
+3. Update dataset paths to match your environment.
+4. Run the notebook cells in order.
 
 Reproducibility
 
-The notebook was developed using Google Colab. Dataset paths and dependencies may need adjustment before running it in another environment.
+The experiments use a fixed random seed and repeated stratified cross-validation. Dataset paths may need to be updated for a different environment.
 
-Author
+For exact reproduction, use the same dataset version, preprocessing steps, package versions, and evaluation configuration.
 
-Student Research Project
+Limitations
+
+The study focuses on classical machine learning models and a single SMS dataset. Results may not generalize to other messaging domains or newer spam patterns.
+
+License
+
+This project is released under the MIT License.
